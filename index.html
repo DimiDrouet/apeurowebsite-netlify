@@ -447,35 +447,41 @@ mark{background:color-mix(in srgb,var(--acc) 25%,transparent);color:inherit;bord
 .qbar i{display:block;height:100%;background:var(--ok)}
 </style>
 <style>
-/* mind maps */
-.mmg{margin-bottom:12px}
-.mmg p{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
-.mmtool{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.mmleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+/* mind maps inside lessons */
+.art{max-width:none}
+.art :is(p,ul,ol,h2,h3,.scroll){max-width:72ch}
+.vt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-family:var(--sans)}
+.vt button{min-height:38px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.vt button:hover{border-color:var(--mut)}
+.vt button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.vcov{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-left:6px;cursor:pointer}
+.vcov[hidden]{display:none}
+.vcov input{width:18px;height:18px;margin:0;accent-color:var(--ok)}
+.vmap{container-type:inline-size;font:16px/1.5 var(--sans);margin-bottom:22px}
+.mmleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut);margin-bottom:4px}
 .mmleg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-1px}
 .t-who{--c:light-dark(#55636e,#a9b8c3)}.t-link{--c:light-dark(#a0650c,#f0b44c)}.t-against{--c:light-dark(#c93a26,#ff7a66)}.t-idea{--c:light-dark(#0b7a80,#4fcfd4)}.t-impact{--c:light-dark(#2456c9,#8fadff)}.t-work{--c:light-dark(#6d45b3,#b9a2f3)}
-.mmhint{color:var(--mut);font-size:14px;margin-top:8px}
-.mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,250px) minmax(0,1fr);gap:22px 64px;align-items:center;padding:26px 0;min-height:360px}
+.mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px) minmax(0,1fr);gap:18px 52px;align-items:center;padding:18px 0}
+.mm+.mm{border-top:1px dashed var(--line);margin-top:6px;padding-top:24px}
 .mml{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .mml path{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round}
 .mml path.trunk{stroke:var(--mut);stroke-width:2}
-.mmc{position:relative;display:grid;gap:18px;align-content:center}
+.mmc{position:relative;display:grid;gap:16px;align-content:center}
 .mmx{position:relative;display:flex;justify-content:center}
 .mmx{grid-column:2;grid-row:1}.mmc.ml{grid-column:1;grid-row:1}.mmc.mr{grid-column:3;grid-row:1}
-.core{width:100%;background:var(--band);color:#fff;border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 14px 30px -18px rgba(11,58,87,.6)}
-.core h2{display:block;color:#fff;font:700 clamp(22px,2.4vw,28px)/1.1 var(--serif)}
+.core{width:100%;background:var(--band);color:#fff;border-radius:20px;padding:18px 16px;text-align:center;box-shadow:0 14px 30px -18px rgba(11,58,87,.6)}
+.art .core h3{margin:0;color:#fff;font:700 clamp(20px,2.2vw,25px)/1.1 var(--serif)}
 .core span{display:block;color:#cfe0ec;font-size:14px;margin-top:6px}
 .core small{display:block;font-size:14px;margin-top:8px;line-height:1.35}
 .br{position:relative;background:var(--card);border:2px solid var(--c);border-radius:14px;padding:10px 14px 12px}
-.br h3{display:inline-block;letter-spacing:0;margin:0 0 6px;background:var(--c);color:var(--bg);font:700 13px/1 var(--sans);padding:6px 10px;border-radius:99px}
-.br ul{margin:0;padding-left:1.1em;font-size:15px;line-height:1.45}
-.br li{margin:3px 0}
+.br h4{display:inline-block;margin:0 0 6px;background:var(--c);color:var(--bg);font:700 13px/1 var(--sans);padding:6px 10px;border-radius:99px}
+.art .br ul{margin:0;padding-left:1.1em;font-size:15px;line-height:1.45}
+.art .br li{margin:3px 0}
 .mm.cover .br{cursor:pointer}
 .mm.cover .br ul{display:none}
 .mm.cover .br.open ul{display:block}
 .mm.cover .br:not(.open)::after{content:"Tap to reveal";display:block;font-size:13px;color:var(--mut)}
-.umaps{margin-top:auto;font-weight:600;font-size:14px;text-decoration:none;color:var(--uc);padding:6px}
-@media (max-width:820px){.mm{grid-template-columns:minmax(0,1fr);gap:14px;min-height:0}.mmx,.mmc.ml,.mmc.mr{grid-column:auto;grid-row:auto}.mmc{padding-left:44px}.core{text-align:left}}
+@container (max-width:719px){.mm{grid-template-columns:minmax(0,1fr);gap:14px}.mmx,.mmc.ml,.mmc.mr{grid-column:auto;grid-row:auto}.mmc{padding-left:44px}.core{text-align:left}}
 </style>
 </head>
 <body>
@@ -519,12 +525,12 @@ const deckKey=id=>"apeuro-site-deck-"+id;
 const knownCount=id=>(store.get(deckKey(id),{}).known||[]).length;
 const setHash=h=>{try{history.replaceState(null,"","#"+h)}catch(e){}};
 
-let LESSONS=[],LBY={},CARDS=[],READY=false,FAIL=false,WAIT=false,PLAIN=null,PEND=null,DK=null,ARTQ=null,MMK=null,SPY=null,CUR="";
+let LESSONS=[],LBY={},CARDS=[],READY=false,FAIL=false,WAIT=false,PLAIN=null,PEND=null,DK=null,ARTQ=null,SPY=null,CUR="";
 
 /* ---------- shell ---------- */
 function view(html,nav,style){
   if(SPY){SPY.disconnect();SPY=null}
-  DK=null;ARTQ=null;MMK=null;if(typeof MMRO!=="undefined"&&MMRO){MMRO.disconnect();MMRO=null}
+  DK=null;ARTQ=null;if(typeof MMRO!=="undefined"&&MMRO){MMRO.disconnect();MMRO=null}
   const v=$("#view");v.setAttribute("style",style||"");v.innerHTML=html;
   $$(".nav a").forEach(a=>{if(a.dataset.n===nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const act=$(".nav a[aria-current]");if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest",inline:"nearest"});
@@ -543,7 +549,7 @@ function route(){
   if(h==="lessons")return lessonsHub();
   if(m=h.match(/^unit-([1-4])$/))return unitPage(+m[1]);
   if(m=h.match(/^u([1-4])-l(\d)$/))return lessonPage(+m[1],+m[2]);
-  if(m=h.match(/^maps-u([1-4])(?:-([a-z0-9-]+))?$/))return mapsPage(+m[1],m[2]||null);
+  if(m=h.match(/^maps-u([1-4])/))return unitPage(+m[1]);
   if(h==="flashcards")return deckHub();
   if(m=h.match(/^deck-u([1-4])(?:-l(\d))?$/))return deckPage(+m[1],m[2]?+m[2]:null);
   if(m=h.match(/^trees(?:-(habsburgs|france|england|marriages))?$/))return treesPage(m[1]||"habsburgs");
@@ -588,7 +594,7 @@ function home(){
   </div>
 </section>
 <section class="wrap sec"><h2>Units</h2><p class="sub">Every lesson written out in full, with its flashcards one tap away.</p>
-  <div class="units">${UNITS.map(u=>`<div class="unit" style="${UC(u.u)}"><a class="uh" href="#unit-${u.u}"><span class="ub">${u.u}</span><span><b>${esc(u.t)}</b><small>${esc(u.span)}</small></span></a><ol>${u.lessons.map(l=>`<li><a href="#u${u.u}-l${l.n}"><span>${l.n}</span><span>${esc(l.title)}</span></a></li>`).join("")}</ol>${MAPS[u.u]?`<a class="umaps" href="#maps-u${u.u}">Mind maps for Unit ${u.u} (${MAPS[u.u].length}) →</a>`:""}</div>`).join("")}</div>
+  <div class="units">${UNITS.map(u=>`<div class="unit" style="${UC(u.u)}"><a class="uh" href="#unit-${u.u}"><span class="ub">${u.u}</span><span><b>${esc(u.t)}</b><small>${esc(u.span)}</small></span></a><ol>${u.lessons.map(l=>`<li><a href="#u${u.u}-l${l.n}"><span>${l.n}</span><span>${esc(l.title)}</span></a></li>`).join("")}</ol></div>`).join("")}</div>
 </section>`,"");
   const cap=()=>{const e=EVENTS[EVSEL];const l=U(e[1]).lessons.find(x=>x.n===e[2]);$("#cap").innerHTML=`<b>${e[0]}</b><span>${esc(e[3])}</span><a href="#u${e[1]}-l${e[2]}">Unit ${e[1]}, Lesson ${e[2]}: ${esc(l.title)} →</a>`};
   cap();
@@ -633,7 +639,7 @@ function unitPage(n){
   const u=U(n);const d=DECKS["u"+n];
   view(`
 <section class="band"><div class="wrap"><a class="crumb" href="#lessons">← All lessons</a>
-<div class="lhead"><h1><span class="ub">${n}</span>Unit ${n}: ${esc(u.t)}</h1><div class="row">${MAPS[n]?`<a class="btn" href="#maps-u${n}">Unit ${n} mind maps (${MAPS[n].length})</a>`:""}${d?`<a class="btn pri" href="#deck-u${n}">Unit ${n} flashcards (${d.total})</a>`:`<span class="btn" aria-disabled="true">No flashcard deck for this unit yet</span>`}</div></div>
+<div class="lhead"><h1><span class="ub">${n}</span>Unit ${n}: ${esc(u.t)}</h1><div class="row">${d?`<a class="btn pri" href="#deck-u${n}">Unit ${n} flashcards (${d.total})</a>`:`<span class="btn" aria-disabled="true">No flashcard deck for this unit yet</span>`}</div></div>
 <p class="lede">${esc(u.span)}. ${u.lessons.length} lessons.</p></div></section>
 <section class="wrap sec"><div class="lrows">${unitRows(u,true,2)}</div>
 <div class="pn" style="max-width:none">${n>1?`<a href="#unit-${n-1}"><small>Previous unit</small><b>Unit ${n-1}: ${esc(U(n-1).t)}</b></a>`:"<span></span>"}${n<4?`<a class="nx" href="#unit-${n+1}"><small>Next unit</small><b>Unit ${n+1}: ${esc(U(n+1).t)}</b></a>`:""}</div></section>`,"lessons",UC(n));
@@ -670,12 +676,14 @@ function lessonPage(u,n){
   view(`
 <section class="band"><div class="wrap"><a class="crumb" href="#unit-${u}">← Unit ${u}: ${esc(unit.t)}</a>
 <div class="lhead"><h1><span class="ub">${u}.${n}</span>${esc(L.title)}</h1>
-<div class="row">${dc?`<a class="btn pri" href="#deck-u${u}-l${n}">Flashcards for this lesson (${dc.count})</a>`:""}${MAPS[u]&&MAPS[u].some(x=>x.l===n)?`<a class="btn" href="#maps-u${u}-l${n}">Mind maps (${MAPS[u].filter(x=>x.l===n).length})</a>`:""}${next?`<a class="btn" href="#${next.id}">Next lesson →</a>`:""}</div></div></div></section>
+<div class="row">${dc?`<a class="btn pri" href="#deck-u${u}-l${n}">Flashcards for this lesson (${dc.count})</a>`:""}${next?`<a class="btn" href="#${next.id}">Next lesson →</a>`:""}</div></div></div></section>
 <div class="wrap lgrid"><aside class="toc" id="toc">${toc}</aside>
 <div><details class="tocm"><summary>In this lesson: ${heads.filter(x=>x.b.t==="h2").length} sections</summary><div class="toc">${toc}</div></details>
-<article class="art" id="art">${L.b.map(blockHTML).join("")}</article>
+<article class="art" id="art">${lessonBody(L)}</article>
 <nav class="pn" aria-label="Lessons">${prev?`<a href="#${prev.id}"><small>← Previous: Unit ${prev.u}, Lesson ${prev.n}</small><b>${esc(prev.title)}</b></a>`:"<span></span>"}${next?`<a class="nx" href="#${next.id}"><small>Next: Unit ${next.u}, Lesson ${next.n} →</small><b>${esc(next.title)}</b></a>`:""}</nav></div></div>`,"lessons",UC(u));
-  $$("[data-go]").forEach(bt=>bt.addEventListener("click",()=>{const el=$("#b"+bt.dataset.go);if(el)el.scrollIntoView({behavior:smooth(),block:"start"});const det=bt.closest("details");if(det)det.open=false}));
+  bindViews($("#art"));
+  const vis=el=>el&&(el.offsetParent?el:el.closest(".lsec"));
+  $$("[data-go]").forEach(bt=>bt.addEventListener("click",()=>{const el=vis($("#b"+bt.dataset.go));if(el)el.scrollIntoView({behavior:smooth(),block:"start"});const det=bt.closest("details");if(det)det.open=false}));
   const hs=$$("#art h2,#art h3");
   SPY=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=e.target.dataset.i;$$("#toc button,.tocm button").forEach(x=>x.classList.toggle("on",x.dataset.go===i))}})},{rootMargin:"-80px 0px -70% 0px"});
   hs.forEach(h=>SPY.observe(h));
@@ -961,9 +969,7 @@ function artPage(tab){
   bank();draw();show(tab);
 }
 
-/* ---------- mind maps (Unit 4) ---------- */
-const MTYPES={who:"Who",link:"Built on or linked to",against:"Rejected or limits",idea:"Believed or did",impact:"Impact",work:"Works"};
-const MAPS={4:[
+const MAPS4=[
 {id:"aristotle",l:1,n:"Aristotle",d:"384 to 322 BC",r:"Greek philosopher and scientist",b:[
  ["who","Who",["Tutored the young <b>Alexander the Great</b>","Founded the <b>Lyceum</b>, his school in Athens"]],
  ["link","Built on by",["<b>Ptolemy</b> (2nd century AD) added the math: the <b>Ptolemaic system</b>","<b>Thomas Aquinas</b> built his philosophy into Christian thought"]],
@@ -1087,107 +1093,64 @@ const MAPS={4:[
  ["who","Who",["One of the <b>founders of feminist philosophy</b>","Broke the <b>social rules</b> that defined women's roles"]],
  ["work","Works",["<i>A Vindication of the Rights of Woman</i> (<b>1792</b>)","<i>An Historical and Moral View of the French Revolution</i> (<b>1794</b>)"]],
  ["idea","Believed",["Men and women are <b>equal</b>","Women only seem inferior because they are <b>denied education</b>","Equality needs a <b>new social order</b>"]],
- ["impact","Impact",["Women turned Enlightenment ideas of reason and natural rights into <b>arguments for their own equality</b>"]]]},
-{id:"louis-xv",l:3,n:"Louis XV's France",d:"r. 1715 to 1774",r:"Absolutism without real reform",b:[
- ["who","Context",["Louis XIV's <b>wars left France broke</b>","Louis XV was an <b>unpopular</b> king"]],
- ["against","Problems",["<b>1720</b>: the <b>Mississippi Company bubble</b> burst; John Law's scheme ruined investors","Costly <b>wars and debt</b>"]],
- ["idea","Policies",["<b>Mercantilist, protectionist</b> (tariffs) and <b>interventionist</b>","Kept <b>Colbert's</b> strict quality rules","Used state power against <b>Jansenism</b>","Relied more and more on <b>colonial goods</b> like sugar and coffee for income"]],
- ["link","Bright spot",["<b>1726 to 1743</b>: peace and growth under <b>Cardinal Fleury</b>"]],
- ["impact","Led to",["Calls for <b>reform</b>, and the road to the <b>French Revolution</b>"]]]},
-{id:"frederick-ii",l:3,n:"Frederick II the Great",d:"r. 1740 to 1786",r:"King of Prussia, the model enlightened absolutist",b:[
- ["link","Built on",["His father <b>Frederick William I</b> had made Prussia a <b>militaristic state</b>","Corresponded with <b>Voltaire</b>"]],
- ["idea","Reforms",["<b>Simplified laws</b> and <b>abolished torture</b>","Modernized <b>agriculture and industry</b>","<b>Freedom of belief</b>; promoted education and scholarship","Called himself \"<b>the first servant of the state</b>\""]],
- ["against","Limits",["<b>Kept serfdom</b>","<b>Increased Junker privileges</b>"]],
- ["impact","Wars",["Took <b>Silesia</b> in the War of the Austrian Succession (<b>1740 to 1748</b>)","Survived the <b>Seven Years' War</b> (<b>1756 to 1763</b>): Prussia became a great power","Proposed the <b>First Partition of Poland</b> (1772)"]]]},
-{id:"maria-theresa",l:3,n:"Maria Theresa",d:"1717 to 1780",r:"Habsburg ruler from 1740, devout Catholic",b:[
- ["who","Inheritance",["The <b>Pragmatic Sanction</b> (1713) let her inherit all Habsburg lands","<b>1740</b>: Frederick invaded <b>Silesia</b> and France joined in"]],
- ["impact","Wars",["The <b>Hungarian nobles</b> backed her","1748: recognized as ruler; husband <b>Francis I</b> became emperor","Switched sides to ally with <b>France and Russia</b> in the Seven Years' War"]],
- ["link","Driven by",["The need to <b>compete with Prussia</b>, more than Enlightenment ideas"]],
- ["idea","Reforms",["<b>Centralized</b> her authority with a stronger bureaucracy","<b>Taxed nobles' lands</b> for the first time","Limited the <b>pope's authority</b>; fewer monasteries","Reduced lords' power over <b>serfs</b>","<b>1774</b>: compulsory <b>elementary school</b>","Promoted <b>smallpox inoculation</b>"]]]},
-{id:"joseph-ii",l:3,n:"Joseph II",d:"1741 to 1790",r:"Maria Theresa's son, the most radical reformer",b:[
- ["who","Who",["<b>Co-ruler</b> with his mother from 1765, alone from <b>1780</b>","Believed the state should be <b>led by reason</b>","Copied <b>Frederick II</b>, then went further"]],
- ["idea","Reforms",["<b>Patent of Toleration (1781)</b>: Protestants and Orthodox Christians","<b>1782</b>: toleration extended to <b>Jews</b>","<b>1781</b>: <b>abolished serfdom</b>","Uniform bureaucracy <b>open to all classes</b>","<b>1784</b>: German the official language"]],
- ["link","Patron",["Patron of the arts, including <b>Mozart</b>"]],
- ["against","Backlash",["<b>Nobles, the Church and Hungarians</b> turned against him","His brother <b>Leopold II</b> canceled many reforms","Toleration and the end of personal serfdom <b>survived</b>"]]]},
-{id:"catherine-ii",l:3,n:"Catherine II the Great",d:"r. 1762 to 1796",r:"Empress of Russia",b:[
- ["who","Who",["Born <b>Sophie of Anhalt-Zerbst</b>, a German Lutheran princess","Overthrew her husband <b>Peter III</b> in <b>1762</b>"]],
- ["link","Western culture",["Corresponded with <b>Voltaire</b>","Offered to publish the <i>Encyclopedia</i>; sent <b>Diderot</b> money","Brought in architects, musicians and Western art"]],
- ["idea","Reforms",["<b>1767</b>: commission for a new <b>law code</b> (never finished)","<b>Restricted torture</b>, limited religious toleration","Improved <b>education and local government</b>"]],
- ["against","The turn",["<b>Pugachev's Rebellion</b> (1773 to 1775) nearly cost her the throne","Gave nobles <b>absolute control over serfs</b>; extended serfdom into <b>Ukraine</b>","<b>1785</b>: freed nobles from taxes and state service"]],
- ["impact","Expansion",["<b>Ukraine and Crimea</b> firmly under Russian rule","Took part in the <b>Partitions of Poland</b>"]]]},
-{id:"poland",l:3,n:"Partitions of Poland",d:"1772, 1793, 1795",r:"Enlightened rulers erase a country",b:[
- ["who","Why Poland was weak",["Kings <b>elected by the nobles</b>, never able to centralize power","The <b>liberum veto</b>: one noble deputy could block every law"]],
- ["impact","First (1772)",["Russia's gains against the Ottomans worried <b>Prussia and Austria</b>","<b>Frederick II</b> proposed all three take pieces of Poland"]],
- ["idea","Second (1793)",["<b>1791</b>: Poland's new constitution, the first modern written one in Europe, abolished the liberum veto","<b>1792</b>: Russia invaded to restore the old system","<b>Russia and Prussia</b> took more land"]],
- ["against","Third (1795)",["<b>1794</b>: <b>Kościuszko's</b> uprising failed","<b>Russia, Prussia and Austria</b> divided the rest","Poland vanished from the map until <b>1918</b>"]]]},
-{id:"england-economy",l:3,n:"England's economic rise",d:"1600s and 1700s",r:"Europe's leading economic power",b:[
- ["idea","Agricultural Revolution",["<b>Enclosure</b> of open fields and common land","<b>Turnips and clover</b> replaced the fallow field","<b>Selective breeding</b>","<b>Arthur Young</b> promoted the methods from the 1760s"]],
- ["against","Cost",["<b>Proletarianization</b>: small farmers became landless wage workers"]],
- ["link","Proto-industrialization",["<b>Cottage industry</b> (putting-out system): merchants gave raw materials to rural families","Production split into <b>stages</b>, outside the <b>guilds</b>","Mostly <b>textiles</b>"]],
- ["impact","Naval supremacy",["<b>Navigation Acts (1651)</b>: trade on English ships","Won the <b>Seven Years' War</b>: Canada and dominance in India","Set the stage for the <b>Industrial Revolution</b>"]]]}
-]};
+ ["impact","Impact",["Women turned Enlightenment ideas of reason and natural rights into <b>arguments for their own equality</b>"]]]}
+];
+/* ---------- mind maps inside the Unit 4 lessons: text first, mind map on request ---------- */
+const MTYPES={who:"Who",link:"Built on or linked to",against:"Rejected or limits",idea:"Believed or did",impact:"Impact",work:"Works"};
+/* lesson id -> [[headings the section starts with (consecutive h2s)], [map ids]] */
+const SECMAPS={
+"u4-l1":[[["Aristotle on science"],["aristotle"]],[["Nicolaus Copernicus","Copernican hypothesis"],["copernicus"]],[["Tycho Brahe"],["brahe","kepler"]],[["Galileo Galilei"],["galileo"]],[["Isaac Newton"],["newton"]],[["Exploration's impact on science"],["hernandez"]],[["Francis Bacon"],["bacon","descartes"]],[["Medicine"],["galen","paracelsus","vesalius","harvey"]]],
+"u4-l2":[[["Baruch Spinoza"],["spinoza"]],[["John Locke"],["locke"]],[["Philosophes"],["diderot"]],[["Baron de Montesquieu"],["montesquieu"]],[["Voltaire"],["voltaire"]],[["The spread of the Enlightenment"],["kant","beccaria"]],[["The Scottish Enlightenment"],["hume","smith"]],[["Women and the Enlightenment"],["rousseau","condorcet","astell","wollstonecraft"]]]};
 let MMRO=null;
-function mapsPage(u,pick){
-  const list=MAPS[u];if(!list)return unitPage(u);
-  const unit=U(u);
-  let lf="all",cover=false,cur=list[0].id;
-  if(pick&&/^l\d$/.test(pick))lf=pick.slice(1);
-  else if(pick&&list.some(m=>m.id===pick)){cur=pick}
-  if(lf!=="all"){const f=list.find(m=>String(m.l)===lf);if(f)cur=f.id}
-  const ltitle=n=>unit.lessons.find(x=>x.n===n).title;
-  view(`
-<section class="band"><div class="wrap"><a class="crumb" href="#unit-${u}">← Unit ${u}: ${esc(unit.t)}</a>
-<div class="lhead"><h1><span class="ub">${u}</span>Unit ${u} mind maps</h1><a class="btn" href="#deck-u${u}">Unit ${u} flashcards</a></div>
-<p class="lede">Each person or topic sits in the middle. The branches around it show what they believed, rejected, wrote and changed.</p>
-<div class="tabs" role="tablist" id="mmtabs">${[["all","All lessons"]].concat(unit.lessons.map(l=>[String(l.n),"Lesson "+l.n+": "+l.title])).map(([k,t])=>`<button role="tab" data-l="${k}">${esc(t)}</button>`).join("")}</div></div></section>
-<section class="wrap" style="padding-top:22px"><div id="mmpick"></div>
-<div class="mmtool"><div class="mmleg">${Object.entries(MTYPES).map(([k,t])=>`<span class="t-${k}">${t}</span>`).join("")}</div>
-<div class="row"><label class="check"><input type="checkbox" id="mmcov"> Cover branches</label><button class="btn" id="mmp">← Back</button><button class="btn pri" id="mmn">Next →</button></div></div>
-<p class="mmhint" id="mmhint" hidden>Branches are covered. Say what goes on each one, then tap it to check.</p>
-<div class="mm" id="mm"></div>
-<div class="row" id="mmfoot" style="margin-top:10px"></div>
-<p class="keys">Keys: arrows move between maps, C covers or uncovers the branches.</p></section>`,"lessons",UC(u));
-  const shown=()=>list.filter(m=>lf==="all"||String(m.l)===lf);
-  const pickHTML=()=>{const groups=unit.lessons.filter(l=>lf==="all"||String(l.n)===lf).map(l=>{const ms=list.filter(m=>m.l===l.n);return ms.length?`<div class="mmg"><p>Lesson ${l.n}: ${esc(l.title)}</p><div class="chips">${ms.map(m=>`<button class="chip" data-m="${m.id}" aria-pressed="${m.id===cur}">${esc(m.n)}</button>`).join("")}</div></div>`:""}).join("");$("#mmpick").innerHTML=groups};
-  const draw=()=>{
-    const mm=$("#mm"),svg=$("#mml");if(!mm||!svg)return;
-    const R=mm.getBoundingClientRect(),c=$(".core").getBoundingClientRect();
-    const narrow=window.matchMedia("(max-width:820px)").matches;
-    svg.setAttribute("width",R.width);svg.setAttribute("height",R.height);svg.setAttribute("viewBox",`0 0 ${R.width} ${R.height}`);
-    const bx=$$(".br",mm);const x0n=c.left-R.left+22;
-    const trunk=narrow&&bx.length?`<path class="trunk" d="M${x0n} ${c.bottom-R.top} V${bx[bx.length-1].getBoundingClientRect().top-R.top+18}"/>`:"";
-    svg.innerHTML=trunk+bx.map(b=>{const r=b.getBoundingClientRect();const y1=r.top-R.top+18;let d;
-      if(narrow){const x1=r.left-R.left;d=`M${x0n} ${y1} H${x1}`}
-      else{const left=r.right<=c.left+1;const x0=left?c.left-R.left:c.right-R.left,y0=c.top-R.top+c.height/2,x1=left?r.right-R.left:r.left-R.left,mx=(x0+x1)/2;d=`M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`}
-      return `<path class="t-${b.dataset.t}" d="${d}"/>`}).join("");
-  };
-  const show=()=>{
-    const m=list.find(x=>x.id===cur);const half=Math.ceil(m.b.length/2);
-    const box=([t,h,ls])=>`<div class="br t-${t}" data-t="${t}"><h3>${esc(h)}</h3><ul>${ls.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
-    $("#mm").className="mm"+(cover?" cover":"");
-    $("#mm").innerHTML=`<svg class="mml" id="mml" aria-hidden="true"></svg><div class="mmx"><div class="core"><h2>${esc(m.n)}</h2><span>${esc(m.d)}</span><small>${esc(m.r)}</small></div></div><div class="mmc ml">${m.b.slice(0,half).map(box).join("")}</div><div class="mmc mr">${m.b.slice(half).map(box).join("")}</div>`;
-    $$("#mmtabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.l===lf)));
-    pickHTML();
-    const s=shown(),i=s.findIndex(x=>x.id===cur);
-    $("#mmp").disabled=i<=0;$("#mmn").disabled=i>=s.length-1;
-    const dk=DECKS["u"+u]&&DECKS["u"+u].lessons.find(x=>x.n===m.l);
-    $("#mmfoot").innerHTML=`<a class="btn" href="#u${u}-l${m.l}">Read Lesson ${m.l}: ${esc(ltitle(m.l))}</a>${dk?`<a class="btn" href="#deck-u${u}-l${m.l}">Lesson ${m.l} flashcards (${dk.count})</a>`:""}<span style="color:var(--mut);font-size:14px;margin-left:auto">Map ${i+1} of ${s.length}</span>`;
-    $("#mmhint").hidden=!cover;
-    setHash(`maps-u${u}-${cur}`);
-    requestAnimationFrame(draw);
-  };
-  const step=d=>{const s=shown(),i=s.findIndex(x=>x.id===cur);const j=i+d;if(j<0||j>=s.length)return;cur=s[j].id;show()};
-  const tog=()=>{cover=!cover;$("#mmcov").checked=cover;show()};
-  $("#mmtabs").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;lf=b.dataset.l;const s=shown();if(!s.some(x=>x.id===cur))cur=s[0].id;show()});
-  $("#mmpick").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;cur=b.dataset.m;show()});
-  $("#mm").addEventListener("click",e=>{const b=e.target.closest(".br");if(!b||!cover)return;b.classList.toggle("open");requestAnimationFrame(draw)});
-  $("#mmp").onclick=()=>step(-1);$("#mmn").onclick=()=>step(1);
-  $("#mmcov").onchange=e=>{cover=e.target.checked;show()};
+const nkey=t=>fold(strip(t)).replace(/[‘’]/g,"'").trim();
+function mmHTML(m){
+  const half=Math.ceil(m.b.length/2);
+  const box=([t,h,ls])=>`<div class="br t-${t}" data-t="${t}"><h4>${esc(h)}</h4><ul>${ls.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+  return `<div class="mm"><svg class="mml" aria-hidden="true"></svg><div class="mmx"><div class="core"><h3>${esc(m.n)}</h3><span>${esc(m.d)}</span><small>${esc(m.r)}</small></div></div><div class="mmc ml">${m.b.slice(0,half).map(box).join("")}</div><div class="mmc mr">${m.b.slice(half).map(box).join("")}</div></div>`;
+}
+function mmDraw(mm){
+  const svg=mm.querySelector(".mml"),core=mm.querySelector(".core");if(!svg||!core||!mm.offsetParent)return;
+  const R=mm.getBoundingClientRect(),c=core.getBoundingClientRect(),narrow=mm.clientWidth<720;
+  svg.setAttribute("width",R.width);svg.setAttribute("height",R.height);svg.setAttribute("viewBox",`0 0 ${R.width} ${R.height}`);
+  const bx=$$(".br",mm),x0n=c.left-R.left+22;
+  const trunk=narrow&&bx.length?`<path class="trunk" d="M${x0n} ${c.bottom-R.top} V${bx[bx.length-1].getBoundingClientRect().top-R.top+18}"/>`:"";
+  svg.innerHTML=trunk+bx.map(b=>{const r=b.getBoundingClientRect(),y1=r.top-R.top+18;let d;
+    if(narrow)d=`M${x0n} ${y1} H${r.left-R.left}`;
+    else{const left=r.right<=c.left+1,x0=left?c.left-R.left:c.right-R.left,y0=c.top-R.top+c.height/2,x1=left?r.right-R.left:r.left-R.left,mx=(x0+x1)/2;d=`M${x0} ${y0} C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`}
+    return `<path class="t-${b.dataset.t}" d="${d}"/>`}).join("");
+}
+function lessonBody(L){
+  const cfg=SECMAPS[L.id]||[],b=L.b;let out="",i=0;
+  const groupAt=i=>b[i].t==="h2"?cfg.find(g=>nkey(b[i].x).startsWith(nkey(g[0][0]))):null;
+  while(i<b.length){
+    const g=groupAt(i);
+    if(!g){out+=blockHTML(b[i],i);i++;continue}
+    let j=i+1,hn=1;
+    while(j<b.length){if(b[j].t==="h2"){if(hn<g[0].length&&nkey(b[j].x).startsWith(nkey(g[0][hn])))hn++;else break}j++}
+    const maps=g[1].map(id=>MAPS4.find(m=>m.id===id)).filter(Boolean);
+    const used=new Set(maps.flatMap(m=>m.b.map(x=>x[0])));
+    out+=`<div class="lsec">${blockHTML(b[i],i)}<div class="vt" role="group" aria-label="Show this section as"><button data-v="text" aria-pressed="true">Text</button><button data-v="map" aria-pressed="false">Mind map${maps.length>1?"s":""}</button><label class="vcov" hidden><input type="checkbox"> Cover branches</label></div><div class="vtext">${b.slice(i+1,j).map((x,k)=>blockHTML(x,i+1+k)).join("")}</div><div class="vmap" hidden><div class="mmleg">${Object.entries(MTYPES).filter(([k])=>used.has(k)).map(([k,t])=>`<span class="t-${k}">${t}</span>`).join("")}</div>${maps.map(mmHTML).join("")}</div></div>`;
+    i=j;
+  }
+  return out;
+}
+function bindViews(root){
+  if(!root.querySelector(".lsec"))return;
+  root.addEventListener("click",e=>{
+    const bt=e.target.closest(".vt button");
+    if(bt){const s=bt.closest(".lsec"),map=bt.dataset.v==="map";
+      $$(".vt button",s).forEach(x=>x.setAttribute("aria-pressed",String(x===bt)));
+      s.querySelector(".vtext").hidden=map;s.querySelector(".vmap").hidden=!map;s.querySelector(".vcov").hidden=!map;
+      if(map)requestAnimationFrame(()=>$$(".mm",s).forEach(mmDraw));return}
+    const br=e.target.closest(".mm.cover .br");
+    if(br){br.classList.toggle("open");requestAnimationFrame(()=>mmDraw(br.closest(".mm")))}
+  });
+  root.addEventListener("change",e=>{const c=e.target.closest(".vcov input");if(!c)return;const s=c.closest(".lsec");
+    $$(".mm",s).forEach(m=>{m.classList.toggle("cover",c.checked);$$(".br",m).forEach(x=>x.classList.remove("open"))});
+    requestAnimationFrame(()=>$$(".mm",s).forEach(mmDraw))});
   if(MMRO)MMRO.disconnect();
-  MMRO=new ResizeObserver(()=>draw());MMRO.observe($("#mm"));
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw());
-  MMK={step,tog};
-  show();
+  MMRO=new ResizeObserver(()=>$$(".vmap:not([hidden]) .mm",root).forEach(mmDraw));MMRO.observe(root);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>$$(".vmap:not([hidden]) .mm",root).forEach(mmDraw));
 }
 
 
@@ -1203,7 +1166,6 @@ document.addEventListener("keydown",e=>{
     else if(k==="g")DK.got();else if(k==="a")DK.again();else if(k==="s")DK.shuffle();else if(k==="f")DK.af();
     return;
   }
-  if(MMK){if(e.key==="ArrowRight"){e.preventDefault();MMK.step(1)}else if(e.key==="ArrowLeft"){e.preventDefault();MMK.step(-1)}else if(k==="c")MMK.tog();return}
   if(ARTQ){const m={a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
     if(k in m){e.preventDefault();ARTQ.answer(m[k])}else if(e.key==="ArrowRight")ARTQ.go(ARTQ.cur()+1);else if(e.key==="ArrowLeft")ARTQ.go(ARTQ.cur()-1);else if(k==="r")ARTQ.retry()}
 });
